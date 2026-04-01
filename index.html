@@ -1,0 +1,77 @@
+import { useState } from "react";
+export default function LoveTestApp() {
+  const [step, setStep] = useState(0);
+  const [answers, setAnswers] = useState([]);
+  const [result, setResult] = useState(null);
+
+  const handleAnswer = (index) => {
+    const newAnswers = [...answers, index];
+    setAnswers(newAnswers);
+
+    if (step < questions.length - 1) {
+      setStep(step + 1);
+    } else {
+      calculateResult(newAnswers);
+    }
+  };
+
+  const calculateResult = (answers) => {
+    const score = answers.reduce((a, b) => a + b, 0);
+
+    if (score <= 2) {
+      setResult({
+        type: "집착형 연애",
+        desc: "상대에게 깊이 몰입하고 감정이 풍부한 스타일",
+        match: "독립적이고 여유로운 사람"
+      });
+    } else if (score <= 4) {
+      setResult({
+        type: "균형형 연애",
+        desc: "감정과 이성을 적절히 조화시키는 스타일",
+        match: "비슷한 균형형 스타일"
+      });
+    } else {
+      setResult({
+        type: "쿨한 현실형 연애",
+        desc: "감정보다 현실과 여유를 중요시하는 스타일",
+        match: "표현이 풍부한 감성형 사람"
+      });
+    }
+  };
+
+  const restart = () => {
+    setStep(0);
+    setAnswers([]);
+    setResult(null);
+  };
+
+  return (
+    <div className="flex items-center justify-center min-h-screen bg-gray-100">
+      <Card className="w-[400px] p-4 rounded-2xl shadow-xl">
+        <CardContent>
+          {!result ? (
+            <div>
+              <h2 className="text-xl font-bold mb-4">
+                {questions[step].q}
+              </h2>
+              <div className="flex flex-col gap-2">
+                {questions[step].a.map((choice, i) => (
+                  <Button key={i} onClick={() => handleAnswer(i)}>
+                    {choice}
+                  </Button>
+                ))}
+              </div>
+            </div>
+          ) : (
+            <div className="text-center">
+              <h2 className="text-2xl font-bold mb-2">{result.type}</h2>
+              <p className="mb-2">{result.desc}</p>
+              <p className="mb-4">💖 잘 맞는 스타일: {result.match}</p>
+              <Button onClick={restart}>다시하기</Button>
+            </div>
+          )}
+        </CardContent>
+      </Card>
+    </div>
+  );
+}
